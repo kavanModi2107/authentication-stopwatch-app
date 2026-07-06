@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE
+   ============================================ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-base-900 text-slate-100 font-body antialiased;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.12), transparent);
+  background-repeat: no-repeat;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: rgba(34, 211, 238, 0.3);
+}
+
+/* Visible keyboard focus for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   COMPONENTS
+   ============================================ */
+@layer components {
+  /* Glassmorphism card — the signature visual motif of the app */
+  .glass-card {
+    @apply bg-base-800/40 backdrop-blur-xl border border-white/10 rounded-2xl shadow-glass;
+  }
+
+  /* Primary gradient button used across signup/login/dashboard CTAs */
+  .btn-primary {
+    @apply bg-grad-primary text-base-950 font-display font-semibold px-6 py-3 rounded-xl
+      transition-transform duration-200 hover:scale-[1.03] hover:shadow-glow
+      active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-white/5 border border-white/15 text-slate-100 font-display font-medium px-6 py-3 rounded-xl
+      transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full bg-base-900/60 border border-white/10 rounded-xl px-4 py-3 text-slate-100
+      placeholder:text-slate-500 focus:border-accent-cyan/60 focus:ring-1 focus:ring-accent-cyan/40
+      outline-none transition-colors duration-200;
+  }
+
+  .label-text {
+    @apply text-sm font-medium text-slate-300 mb-1.5 block;
+  }
+}
